@@ -27,10 +27,10 @@ export default function Navbar() {
         <div className="max-w-7xl mx-auto w-full flex justify-between items-end">
           <div className="flex flex-col">
             <Link to="/" className="text-4xl md:text-5xl font-bold text-primary tracking-tighter font-serif">
-              NEWSFLOW MY
+              News Flow
             </Link>
             <p className="hidden md:block text-xs font-medium text-secondary mt-2 uppercase tracking-[0.2em]">
-              Daily news. Straight to the point.
+              Daily News. Straight to the point.
             </p>
           </div>
           <div className="hidden md:flex text-right flex-col items-end">

@@ -3,10 +3,18 @@ import { Article } from '../data/news';
 
 export default function ArticleCard({ article, featured = false, showImage = false }: { article: Article, featured?: boolean, showImage?: boolean }) {
   const isSponsored = article.isSponsored;
+  const isLinkable = article.isLinkable !== false; // Default to true
+
+  const CardWrapper = ({ children, className }: { children: React.ReactNode; className?: string }) => {
+    if (isLinkable) {
+      return <Link to={`/news/${article.slug}`} className={className}>{children}</Link>;
+    }
+    return <div className={className}>{children}</div>;
+  };
 
   if (featured) {
     return (
-      <Link to={`/news/${article.slug}`} className="flex flex-col group h-full mb-8">
+      <CardWrapper className="flex flex-col group h-full mb-8">
          <span className="text-[10px] font-bold text-accent uppercase mb-2 tracking-widest flex items-center gap-2">
             {article.category}
             <span className="text-secondary">&bull;</span>
@@ -30,13 +38,13 @@ export default function ArticleCard({ article, featured = false, showImage = fal
             <span>&bull;</span>
             <span>BY {article.author}</span>
          </div>
-      </Link>
+      </CardWrapper>
     );
   }
 
   if (isSponsored) {
     return (
-      <Link to={`/news/${article.slug}`} className="block bg-white p-5 border border-gray-200 hover:border-gray-300 transition-colors">
+      <CardWrapper className="block bg-white p-5 border border-gray-200 hover:border-gray-300 transition-colors">
         <span className="text-[9px] font-bold text-gray-400 uppercase tracking-widest mb-2 block">Sponsored</span>
         <h4 className="text-lg font-bold font-serif text-primary leading-tight hover:text-gray-700 transition-colors">
           {article.title}
@@ -44,12 +52,12 @@ export default function ArticleCard({ article, featured = false, showImage = fal
         <p className="text-xs text-gray-600 mt-2 italic leading-relaxed">
           {article.excerpt}
         </p>
-      </Link>
+      </CardWrapper>
     );
   }
 
   return (
-    <Link to={`/news/${article.slug}`} className="group block">
+    <CardWrapper className="group block">
       {showImage && (
         <div className="w-full relative aspect-[3/2] bg-gray-200 mb-4 overflow-hidden">
           <img 
@@ -68,6 +76,6 @@ export default function ArticleCard({ article, featured = false, showImage = fal
       <p className="text-[13px] text-gray-500 leading-relaxed font-medium">
         {article.excerpt}
       </p>
-    </Link>
+    </CardWrapper>
   );
 }

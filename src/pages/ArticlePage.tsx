@@ -76,9 +76,7 @@ export default function ArticlePage() {
             {article.excerpt}
           </p>
           {paragraphs.map((p, i) => (
-            <p key={i} className="leading-relaxed text-base">
-              {p}
-            </p>
+            <p key={i} className="leading-relaxed text-base" dangerouslySetInnerHTML={{ __html: p }} />
           ))}
         </div>
         

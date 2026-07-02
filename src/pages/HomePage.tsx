@@ -13,6 +13,28 @@ export default function HomePage() {
         
         {/* Left: Featured Story */}
         <section className="md:col-span-7 flex flex-col">
+          <div className="bg-gray-50 p-8 mb-8 border-l-4 border-primary">
+            <h2 className="text-3xl font-serif font-bold text-primary mb-4">Welcome to News Flow</h2>
+            <p className="text-gray-700 leading-relaxed">
+              Your premier destination for daily news and insights. Stay updated with the latest trends in business, technology, and lifestyle, carefully curated for you.
+            </p>
+          </div>
+
+          {/* Weather Info */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+            {[
+              { name: 'Kuala Lumpur', temp: 31, condition: 'Partly Cloudy' },
+              { name: 'Penang', temp: 30, condition: 'Sunny' },
+              { name: 'Johor Bahru', temp: 32, condition: 'Cloudy' },
+              { name: 'Kuching', temp: 29, condition: 'Rainy' },
+            ].map((city, index) => (
+              <div key={index} className="bg-white p-4 border border-gray-200 shadow-sm">
+                <p className="text-xs font-bold uppercase tracking-widest text-secondary">{city.name}</p>
+                <p className="text-2xl font-serif font-bold text-primary mt-1">{city.temp}&deg;C</p>
+                <p className="text-sm text-gray-600">{city.condition}</p>
+              </div>
+            ))}
+          </div>
           {featuredArticle && <ArticleCard article={featuredArticle} featured />}
         </section>
 
